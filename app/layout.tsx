@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import SupportPill from '@/components/SupportPill';
 import SmoothScroll from "@/components/SmoothScroll";
 import TransitionProvider from "@/components/transition";
 import Nav from "@/components/layout/Nav";
@@ -105,6 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </TransitionProvider>
         </SmoothScroll>
         <GA4 />
+        <SupportPill apiPath="/api/gali/support/submissions" storageKey="gali_support_landing" />
         {jsonLd.map((d, i) => (
           <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
         ))}
