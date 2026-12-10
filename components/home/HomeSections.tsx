@@ -15,7 +15,6 @@ function LiveStats() {
     <section className="section container-edge">
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
         {[
-          { n: 100, s: "+", label: "Live listings on Gali" },
           { n: 2, s: "", label: "Campuses already on Gali" },
           { n: 1200, s: "+", label: "Students trading safe" },
         ].map((st, i) => (
@@ -99,15 +98,6 @@ function SeeItWork() {
         "Escrow is the whole point. It holds the buyer's cash safely between pay and handoff, so neither side can ghost the other. Release confirms the deal; dispute sends it straight back. Trust, built in.",
       variant: "escrow",
     },
-    {
-      id: "pro",
-      icon: "spark",
-      title: "Pro features",
-      summary: "For the campus hustlers.",
-      detail:
-        "Pro gives you a verified badge, lower fees, and unlimited listings. Built for the student entrepreneurs moving real volume - stand out, sell more, keep more.",
-      variant: "pro",
-    },
   ];
   return (
     <section className="section container-edge">
@@ -179,10 +169,9 @@ function SellersCTA() {
         <Reveal>
           <span className="eyebrow">For sellers</span>
           <SplitReveal as="h2" className="display text-5xl mt-3">Got stuff to sell? Your campus is your market.</SplitReveal>
-          <p className="mt-5 text-ink-soft max-w-xl mx-auto">Open a free store in minutes. List textbooks, gadgets, food, whatever. Get paid through escrow, build a verified badge, and upgrade to Pro when you&apos;re ready to scale.</p>
+          <p className="mt-5 text-ink-soft max-w-xl mx-auto">Open a store in minutes. List textbooks, gadgets, food, whatever. Get paid through Gali, build a verified badge, and sell on your own campus.</p>
           <div className="mt-8 flex flex-wrap gap-3 justify-center">
             <Magnetic><TransitionLink href="/sell" className="btn btn-lime">Start selling</TransitionLink></Magnetic>
-            <Magnetic><TransitionLink href="/pricing" className="btn btn-ghost">See Pro plans</TransitionLink></Magnetic>
           </div>
         </Reveal>
       </CursorSpotlight>

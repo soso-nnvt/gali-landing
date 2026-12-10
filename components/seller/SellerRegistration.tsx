@@ -3,18 +3,11 @@ import { useEffect, useState } from "react";
 import { Illustration } from "@/components/Duotone";
 import SuccessScreen from "./SuccessScreen";
 
-type PlanKind = "FREE" | "PRO" | "PIONEER";
 type Category = { id: string; name: string; slug: string };
 
 export default function SellerRegistration({
-  plan = "FREE",
-  interval = "semester",
-  billing = "SUBSCRIPTION",
   onCancel,
 }: {
-  plan?: PlanKind;
-  interval?: "monthly" | "semester";
-  billing?: "SUBSCRIPTION" | "ONE_TIME";
   onCancel?: () => void;
 }) {
   const [campuses, setCampuses] = useState<{ id: string; name: string; abbreviation: string }[]>([]);
@@ -29,8 +22,6 @@ export default function SellerRegistration({
   const [resolving, setResolving] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
   const [msg, setMsg] = useState("");
-  const [payBusy, setPayBusy] = useState(false);
-  const [verifying, setVerifying] = useState(false);
   const [done, setDone] = useState<{ title: string; message: string } | null>(null);
 
   useEffect(() => {
@@ -70,17 +61,6 @@ export default function SellerRegistration({
     setResolved(null);
   }, [form.bankCode, form.accountNumber]);
 
-  async function confirmPlan(reference: string, kind: "PRO" | "CUSTOM", token: string) {
-    const r = await fetch("/api/gali/billing/verify", {
-      method: "POST",
-      headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
-      body: JSON.stringify({ reference, plan: kind, billing, interval }),
-    });
-    const d = await r.json();
-    if (!r.ok || !d.success) throw new Error(d.error || "Could not confirm your plan.");
-    return d;
-  }
-
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!valid) { setStatus("err"); setMsg("Please complete every required field and resolve your bank account."); return; }
@@ -105,92 +85,13 @@ export default function SellerRegistration({
       const upJson = await up.json().catch(() => ({}));
       if (!up.ok || !upJson.success) throw new Error(upJson.error || "Could not set up your store.");
 
-      if (plan === "PRO") {
-        setPayBusy(true);
-        const r = await fetch("/api/gali/billing/subscribe", {
-          method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
-          body: JSON.stringify({ plan: "PRO", billing, interval }),
-        });
-        const d = await r.json();
-        if (!d.success) throw new Error(d.error || "Could not start checkout.");
-        if (d.dev) { setDone({ title: "Welcome to Gali Pro!", message: "Your Pro plan is active. Open the app to start selling." }); return; }
-        if (d.accessCode) {
-          try {
-            const PaystackPop = (await import("@paystack/inline-js")).default;
-            const pop = new PaystackPop();
-            pop.resumeTransaction(d.accessCode, {
-              onSuccess: async () => {
-                try { setVerifying(true); await confirmPlan(d.reference, "PRO", token); setDone({ title: "Welcome to Gali Pro!", message: "Payment successful - your Pro plan is active." }); }
-                catch (err: any) { setVerifying(false); setStatus("err"); setMsg(err.message || "Payment received but activation is still confirming. It will finish shortly - check the app."); }
-              },
-              onCancel: () => { setPayBusy(false); setStatus("err"); setMsg("Payment canceled. Your account is created - upgrade anytime in the app."); },
-              onError: async () => {
-                try { setVerifying(true); await confirmPlan(d.reference, "PRO", token); setDone({ title: "Welcome to Gali Pro!", message: "Your Pro plan is active." }); }
-                catch (err: any) { setVerifying(false); setStatus("err"); setMsg(err.message || "Payment received but activation is still confirming. It will finish shortly - check the app."); }
-              },
-            });
-            return;
-          } catch { if (d.authorizationUrl) { window.location.href = d.authorizationUrl; return; } }
-        }
-        if (d.authorizationUrl) { window.location.href = d.authorizationUrl; return; }
-        setDone({ title: "Welcome to Gali Pro!", message: "Your Pro plan is active." });
-        return;
-      }
-
-      if (plan === "PIONEER") {
-        const r = await fetch("/api/gali/custom-plans/code/551079/purchase", {
-          method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
-        });
-        const d = await r.json();
-        if (!d.success) throw new Error(d.error || "Could not claim the plan.");
-        if (d.dev || d.activated) { setDone({ title: "Pioneer Plan activated!", message: "Your free Pioneer Vendor Plan is live for 30 days. Open the app to start selling." }); return; }
-        if (d.accessCode) {
-          try {
-            const PaystackPop = (await import("@paystack/inline-js")).default;
-            const pop = new PaystackPop();
-            pop.resumeTransaction(d.accessCode, {
-              onSuccess: async () => {
-                try { setVerifying(true); await confirmPlan(d.reference, "CUSTOM", token); setDone({ title: "Plan activated!", message: "Your plan is live. Open the app to start selling." }); }
-                catch (err: any) { setVerifying(false); setStatus("err"); setMsg(err.message || "Payment received but activation is still confirming. It will finish shortly - check the app."); }
-              },
-              onCancel: () => { setPayBusy(false); setStatus("err"); setMsg("Payment canceled."); },
-              onError: async () => {
-                try { setVerifying(true); await confirmPlan(d.reference, "CUSTOM", token); setDone({ title: "Plan activated!", message: "Your plan is live. Open the app to start selling." }); }
-                catch (err: any) { setVerifying(false); setStatus("err"); setMsg(err.message || "Payment received but activation is still confirming. It will finish shortly - check the app."); }
-              },
-            });
-            return;
-          } catch { if (d.authorizationUrl) { window.location.href = d.authorizationUrl; return; } }
-        }
-        if (d.authorizationUrl) { window.location.href = d.authorizationUrl; return; }
-        setDone({ title: "Plan activated!", message: "Your plan is live. Open the app to start selling." });
-        return;
-      }
-
       setDone({ title: "You're in!", message: "Your seller account is live. Open the app to list your first item." });
     } catch (err: any) {
       setStatus("err"); setMsg(err.message || "Something went wrong.");
-    } finally { setPayBusy(false); }
+    }
   }
 
   if (done) return <SuccessScreen title={done.title} message={done.message} />;
-  if (verifying) {
-    return (
-      <div className="text-center py-10">
-        <span className="mx-auto grid place-items-center w-14 h-14 rounded-2xl bg-acid text-ink mb-4">
-          <Illustration name="spark" className="w-7 h-7" />
-        </span>
-        <h3 className="display text-2xl">Activating your plan...</h3>
-        <p className="mt-2 text-ink-faint max-w-md mx-auto">We are confirming your payment with the bank. This takes a few seconds.</p>
-      </div>
-    );
-  }
-
-  const submitLabel =
-    plan === "PRO" ? (payBusy ? "Opening Paystack..." : "Continue to payment")
-    : plan === "PIONEER" ? "Claim free plan"
-    : "Create seller account";
-
   return (
     <div className="card p-6 md:p-8 w-full">
       {onCancel && (
@@ -200,7 +101,7 @@ export default function SellerRegistration({
       )}
       <div className="mb-5">
         <span className="eyebrow">Become a seller</span>
-        <h2 className="display text-2xl mt-2">{plan === "PIONEER" ? "Claim your Pioneer Plan" : plan === "PRO" ? "Upgrade to Gali Pro" : "Open your store"}</h2>
+        <h2 className="display text-2xl mt-2">"Open your store"</h2>
         <p className="text-ink-faint text-sm mt-1">Verified payout details keep your earnings safe.</p>
       </div>
 
@@ -234,8 +135,8 @@ export default function SellerRegistration({
           {resolved?.status === "err" && <p className="text-xs text-rose-600">Could not verify this account. Check the number and bank.</p>}
         </div>
         {status === "err" && <p className="text-sm text-rose-600">{msg}</p>}
-        <button type="submit" disabled={status === "loading" || payBusy} className="btn btn-lime w-full justify-center disabled:opacity-60">
-          {status === "loading" ? "Creating..." : submitLabel}
+        <button type="submit" disabled={status === "loading"} className="btn btn-lime w-full justify-center disabled:opacity-60">
+          {status === "loading" ? "Creating..." : "Create seller account"}
         </button>
         <p className="text-xs text-ink-faint text-center">By signing up you agree to trade safely on campus.</p>
       </form>

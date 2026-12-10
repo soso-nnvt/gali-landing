@@ -7,7 +7,7 @@ export default function VideoPlayer({ src, poster, label, className, contain, da
   const wrap = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
   const url = src.startsWith("http") ? src : `/${src.replace(/^\//, "")}`;
-  const vkey = src.includes("escrow") ? "escrow" : src.includes("sell") ? "sell" : src.includes("verify") ? "verify" : src.includes("pro") ? "pro" : "buy";
+  const vkey = src.includes("escrow") ? "escrow" : src.includes("sell") ? "sell" : src.includes("verify") ? "verify" : "buy";
 
   useEffect(() => {
     const v = ref.current; const w = wrap.current; if (!v || !w) return;

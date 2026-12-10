@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
 
 const base = "https://gali.com.ng";
-const staticRoutes = ["", "/about", "/how-it-works", "/pricing", "/sell", "/faq", "/stories", "/signup", "/blog"];
+const staticRoutes = ["", "/about", "/how-it-works", "/sell", "/faq", "/stories", "/signup", "/blog"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = staticRoutes.map((r) => ({

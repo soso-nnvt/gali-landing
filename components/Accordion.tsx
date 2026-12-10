@@ -10,7 +10,7 @@ export type AccordionItem = {
   summary?: string;
   detail: string;
   icon?: string;
-  variant?: "buy" | "sell" | "escrow" | "pro" | "verify";
+  variant?: "buy" | "sell" | "escrow" | "verify";
 };
 
 export function Accordion({ items, tone = "light", defaultOpen = 0 }: { items: AccordionItem[]; tone?: "light" | "dark"; defaultOpen?: number }) {
@@ -49,11 +49,7 @@ export function Accordion({ items, tone = "light", defaultOpen = 0 }: { items: A
                   </div>
                   {it.variant && (
                     <div className="relative h-[330px] w-[190px] mx-auto rounded-[28px] overflow-hidden border-[1.5px] border-ink/15 bg-ink/5">
-                      {it.variant === "pro" ? (
-                        <img src="/videos/pro.jpg" alt={it.title} className="absolute inset-0 w-full h-full object-contain" />
-                      ) : (
-                        <VideoPlayer src={`videos/${it.variant}-flow.webm`} label={it.title} contain className="absolute inset-0 w-full h-full" />
-                      )}
+                      <VideoPlayer src={`videos/${it.variant}-flow.webm`} label={it.title} contain className="absolute inset-0 w-full h-full" />
                     </div>
                   )}
                 </div>

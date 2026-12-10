@@ -16,7 +16,7 @@ export default function SignupForm({ defaultRole = "buyer" }: { defaultRole?: "b
         ))}
       </div>
       {role === "vendor" ? (
-        <SellerRegistration plan="FREE" onCancel={() => setRole("buyer")} />
+        <SellerRegistration onCancel={() => setRole("buyer")} />
       ) : (
         <BuyerForm />
       )}

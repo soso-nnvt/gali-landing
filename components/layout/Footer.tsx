@@ -4,7 +4,7 @@ import { WORDMARK_WHITE } from "@/lib/gali";
 
 const COLS = [
   { h: "Product", links: [["How it works", "/how-it-works"], ["Sell on Gali", "/sell"], ["FAQ", "/faq"], ["Open app", "https://app.gali.com.ng"]] },
-  { h: "Company", links: [["About", "/about"], ["Stories", "/stories"], ["Pricing", "/pricing"], ["Sign up", "/signup"]] },
+  { h: "Company", links: [["About", "/about"], ["Stories", "/stories"], ["Sign up", "/signup"]] },
   { h: "Trust", links: [["Safety & Escrow", "/faq"], ["Privacy", "#"], ["Terms", "#"], ["Campuses", "/how-it-works"]] },
 ];
 

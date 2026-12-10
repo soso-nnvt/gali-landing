@@ -18,14 +18,13 @@ const PAINS = [
 const PRINCIPLES = [
   { icon: "lock", title: "Escrow-first", body: "Money is held until both sides meet and approve. No 'send and pray'." },
   { icon: "check", title: "Verified campuses", body: "Every seller is tied to a real school email and a verified payout account." },
-  { icon: "spark", title: "Built for students", body: "Low fees, starter-free listings, and a Pioneer Plan that rewards early movers." },
+  { icon: "spark", title: "Built for students", body: "Free to join, with one clear fee only when a sale completes." },
 ];
 
 const VALUES = [
   { icon: "lock", title: "Escrow by default", body: "Every payment is protected, not just the big ones." },
   { icon: "check", title: "Verified sellers", body: "School email plus payout account, or no store at all." },
-  { icon: "tag", title: "Lowest fees", body: "2% on Pro, 5% on Free. No listing fees, ever." },
-  { icon: "spark", title: "Pioneer Plan", body: "Free early-access plan for the first movers on each campus." },
+  { icon: "tag", title: "Lowest fees", body: "5% on completed sales. No listing fees, ever." },
   { icon: "search", title: "Campus-local", body: "Discover what is available right on your campus, not a sea of strangers." },
   { icon: "handoff", title: "WhatsApp quick-buy", body: "A ready-to-share store link your buyers can tap and trust." },
 ];
@@ -40,7 +39,7 @@ const TESTIMONIALS = [
   { name: "Adaeze O.", role: "200L - ABUAD", quote: "Sold my mini-fridge the same day. The buyer paid into escrow, we met at the faculty, I tapped release. No drama." },
   { name: "Chidi M.", role: "300L - ABUAD", quote: "I used to get scammed on group chats. My first Gali deal felt weirdly calm - the money was just held. That is the whole point." },
   { name: "Ngozi E.", role: "100L - ABUAD", quote: "As a seller, verification took five minutes and my store looked real. My first sale came in two days." },
-  { name: "Tunde B.", role: "400L - ABUAD", quote: "The Pioneer Plan got me zero fees while I tested the waters. Now I resell course packs every semester." },
+  { name: "Tunde B.", role: "400L - ABUAD", quote: "I started with one course pack and now resell textbooks every semester." },
 ];
 
 const CAMPUSES = ["ABUAD", "University of Ibadan", "UNILAG", "UNN", "OAU", "UNIBEN", "ABU Zaria", "LASU", "UNILORIN", "FUNAAB", "UNIPORT", "UI"];
@@ -260,27 +259,6 @@ export default function AboutContent() {
       </section>
 
       {/* STATS */}
-      <section className="section container-edge">
-        <div className="card p-8 md:p-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          <div>
-            <div className="display text-5xl text-ink"><CountUp to={1} /></div>
-            <div className="text-xs uppercase tracking-wide text-ink-faint mt-2">Campus live (ABUAD)</div>
-          </div>
-          <div>
-            <div className="display text-5xl text-ink"><CountUp to={12} /></div>
-            <div className="text-xs uppercase tracking-wide text-ink-faint mt-2">Campuses launching</div>
-          </div>
-          <div>
-            <div className="display text-5xl text-ink"><CountUp to={5000} suffix="+" /></div>
-            <div className="text-xs uppercase tracking-wide text-ink-faint mt-2">Students on the waitlist</div>
-          </div>
-          <div>
-            <div className="display text-5xl text-ink"><CountUp to={2} suffix="%" /></div>
-            <div className="text-xs uppercase tracking-wide text-ink-faint mt-2">Pro seller fee</div>
-          </div>
-        </div>
-        <p className="text-center text-xs text-ink-faint mt-4">Pre-launch figures - expanding fast across Nigeria.</p>
-      </section>
 
       {/* CAMPUS */}
       <section className="section container-edge text-center">

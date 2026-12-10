@@ -2,13 +2,12 @@
 import { useRef, useEffect } from "react";
 import { gsap, reduce } from "@/lib/gsap";
 
-type Variant = "buy" | "sell" | "escrow" | "pro" | "verify";
+type Variant = "buy" | "sell" | "escrow" | "verify";
 
 const CFG: Record<Variant, { title: string; meta: string; btn: string; steps: [string, string, string]; labels: [string, string, string] }> = {
   buy: { title: "MacBook Air '19", meta: "Verified - Moyo - UNILAG", btn: "Pay into escrow", steps: ["Pay", "Meet", "Release"], labels: ["Paying", "Inspecting", "Released"] },
   escrow: { title: "iPhone 12", meta: "Verified - Tobi - UI", btn: "Pay into escrow", steps: ["Pay", "Meet", "Release"], labels: ["Paying", "Inspecting", "Released"] },
   sell: { title: "List your textbook", meta: "Free - 2 min", btn: "Publish listing", steps: ["Add", "Verify", "Live"], labels: ["Adding", "Verifying", "Live"] },
-  pro: { title: "Gali Pro", meta: "Lower fees - Verified", btn: "Upgrade to Pro", steps: ["Free", "Verified", "Pro"], labels: ["Setting up", "Verifying", "Pro"] },
   verify: { title: "Verified Seller", meta: "Campus ID - checked", btn: "Get verified", steps: ["ID", "Campus", "Live"], labels: ["Checking", "Matching", "Verified"] },
 };
 

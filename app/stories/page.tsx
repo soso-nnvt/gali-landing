@@ -19,7 +19,7 @@ const STORIES = [
     campus: "UNN",
     name: "Tunde, 200L",
     title: "From textbooks to side income",
-    body: "Tunde started reselling past questions and used textbooks. With a verified store and lower Pro fees, what began as clearing his shelf became a steady semester hustle.",
+    body: "Tunde started reselling past questions and used textbooks. With a verified store, what began as clearing his shelf became a steady semester hustle.",
     tag: "Books",
   },
   {
@@ -28,13 +28,6 @@ const STORIES = [
     title: "No more 'send money first'",
     body: "After a bad experience off-platform, Zainab only trades where payment is protected. On Gali she buys beauty products knowing the seller is only paid after she confirms delivery.",
     tag: "Beauty",
-  },
-  {
-    campus: "UI",
-    name: "Emeka, 300L",
-    title: "Claimed the Pioneer Plan",
-    body: "Emeka grabbed the free Pioneer Vendor Plan during launch. Zero fees for 30 days let him test his thrift drop without risk, and his first three sales covered his next restock.",
-    tag: "Fashion",
   },
 ];
 
